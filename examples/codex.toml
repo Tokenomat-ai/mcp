@@ -1,0 +1,19 @@
+# Codex: add to ~/.codex/config.toml.
+# Put your Tokenomat key (tm_live_…) in the TOKENOMAT_API_KEY environment variable,
+# for example: export TOKENOMAT_API_KEY=tm_live_YOUR_KEY
+# Keep only the servers you need. The media and second-opinion servers are paid.
+
+# Account: balance, models and prices, usage (read-only, free)
+[mcp_servers.tokenomat]
+url = "https://tokenomat.ai/api/mcp"
+bearer_token_env_var = "TOKENOMAT_API_KEY"
+
+# Images, video and speech (paid)
+[mcp_servers.tokenomat-media]
+url = "https://tokenomat.ai/api/mcp/media"
+bearer_token_env_var = "TOKENOMAT_API_KEY"
+
+# Second opinion from other models (paid)
+[mcp_servers.tokenomat-second-opinion]
+url = "https://tokenomat.ai/api/mcp/second-opinion"
+bearer_token_env_var = "TOKENOMAT_API_KEY"

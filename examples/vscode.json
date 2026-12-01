@@ -1,0 +1,27 @@
+{
+  "servers": {
+    "tokenomat": {
+      "type": "http",
+      "url": "https://tokenomat.ai/api/mcp",
+      "headers": { "Authorization": "Bearer ${input:tokenomat-api-key}" }
+    },
+    "tokenomat-media": {
+      "type": "http",
+      "url": "https://tokenomat.ai/api/mcp/media",
+      "headers": { "Authorization": "Bearer ${input:tokenomat-api-key}" }
+    },
+    "tokenomat-second-opinion": {
+      "type": "http",
+      "url": "https://tokenomat.ai/api/mcp/second-opinion",
+      "headers": { "Authorization": "Bearer ${input:tokenomat-api-key}" }
+    }
+  },
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "tokenomat-api-key",
+      "description": "Tokenomat API key (tm_live_…)",
+      "password": true
+    }
+  ]
+}

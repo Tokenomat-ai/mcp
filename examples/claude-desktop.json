@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "tokenomat": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://tokenomat.ai/api/mcp"]
+    },
+    "tokenomat-media": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://tokenomat.ai/api/mcp/media"]
+    },
+    "tokenomat-second-opinion": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://tokenomat.ai/api/mcp/second-opinion"]
+    }
+  }
+}

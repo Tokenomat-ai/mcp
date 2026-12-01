@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "tokenomat": {
+      "url": "https://tokenomat.ai/api/mcp",
+      "headers": { "Authorization": "Bearer tm_live_YOUR_KEY" }
+    },
+    "tokenomat-media": {
+      "url": "https://tokenomat.ai/api/mcp/media",
+      "headers": { "Authorization": "Bearer tm_live_YOUR_KEY" }
+    },
+    "tokenomat-second-opinion": {
+      "url": "https://tokenomat.ai/api/mcp/second-opinion",
+      "headers": { "Authorization": "Bearer tm_live_YOUR_KEY" }
+    }
+  }
+}
