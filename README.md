@@ -1,5 +1,7 @@
 # Tokenomat MCP Servers
 
+[![MCP Badge](https://lobehub.com/badge/mcp/tokenomat-ai-mcp)](https://lobehub.com/mcp/tokenomat-ai-mcp)
+
 Hosted remote MCP servers for [Tokenomat](https://tokenomat.ai/?utm_source=github&utm_medium=mcp_readme), a pay-as-you-go API
 gateway that gives coding agents one API key for Claude, GPT and Gemini models at the developers' list prices. The
 servers let any MCP client (Claude Code, Claude Desktop, claude.ai, Cursor, VS Code, Windsurf, Codex and others)
