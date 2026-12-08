@@ -58,6 +58,9 @@ claude mcp add --transport http tokenomat https://tokenomat.ai/api/mcp \
   --header "Authorization: Bearer tm_live_YOUR_KEY"
 ```
 
+The repository root also has a ready [`.mcp.json`](.mcp.json) with all three servers (OAuth, no key in the file):
+copy it into your project to connect them at once.
+
 ### Claude Desktop (config file)
 
 If your Desktop build uses `claude_desktop_config.json`, connect through the OAuth-capable `mcp-remote` bridge

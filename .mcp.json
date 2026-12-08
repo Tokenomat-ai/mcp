@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "tokenomat": {
+      "type": "http",
+      "url": "https://tokenomat.ai/api/mcp"
+    },
+    "tokenomat-media": {
+      "type": "http",
+      "url": "https://tokenomat.ai/api/mcp/media"
+    },
+    "tokenomat-second-opinion": {
+      "type": "http",
+      "url": "https://tokenomat.ai/api/mcp/second-opinion"
+    }
+  }
+}
