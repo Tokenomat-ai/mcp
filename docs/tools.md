@@ -254,18 +254,23 @@ is available.
 
 ### `generate_speech`
 
-**Paid**, per block of transcript characters (see `list_models`), charged only after valid audio is returned.
-Generates natural speech with Gemini 3.1 Flash TTS. Synchronous: returns a hosted WAV URL directly, no `get_result`
-polling. One voice or exactly two dialogue speakers; automatic language detection or a BCP-47 `language_code`;
-natural-language direction and inline tags such as `[whispers]` or `[laughs]`.
+**Paid**, per started block of transcript characters (see `list_models`), charged only after valid audio is
+returned. Synchronous: returns a hosted audio URL directly, no `get_result` polling.
+
+| `model` | Output | Price (2026-12-13) | What it does |
+|---|---|---|---|
+| `gemini-3.8-flash-tts` (default) | WAV | $0.003 per started 200 characters; $0.006 from 2027-01-01 | One Gemini voice, 130+ languages, automatic language detection or a BCP-47 `language_code`, natural-language `style` and inline tags such as `[whispers]` or `[laughs]`. |
+| `gemini-3.1-flash-tts-preview` | WAV | $0.007 per started 200 characters | The same, plus exactly two dialogue `speakers`. Used when `speakers` is passed without `model`. |
+| `eleven_v4_turbo` | MP3 | $0.004 per started 100 characters | One ElevenLabs voice by ID, up to 5 000 characters; no `style`, `speakers` or `language_code`. |
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `text` | string, up to 6 000 chars | yes | Exact transcript. For dialogue, prefix every turn with the speaker name, e.g. `Sam: Hello.` |
-| `style` | string, up to 1 500 chars | no | Direction: persona, scene, emotion, accent, pace, pronunciation. |
-| `voice` | enum | no | Single-speaker voice, default `Kore`. 30 prebuilt voices, e.g. `Kore`, `Puck`, `Charon`, `Aoede`, `Zephyr`; the full list is in the schema. Ignored when `speakers` is set. |
-| `language_code` | string | no | Locale such as `en-US` or `ru-RU`. Omit for automatic detection. |
-| `speakers` | array of exactly 2 `{ name, voice }` | no | Two dialogue speakers; `name` 1–40 chars, `voice` from the same list. Their names must prefix the turns in `text`. |
+| `model` | enum | no | `gemini-3.8-flash-tts` (default), `gemini-3.1-flash-tts-preview` or `eleven_v4_turbo`. Only models available on the server are listed in the schema. |
+| `text` | string, up to 6 000 chars | yes | Exact transcript. For dialogue, prefix every turn with the speaker name, e.g. `Sam: Hello.` Gemini: up to 8 000 UTF-8 bytes together with `style`; Eleven: up to 5 000 characters. |
+| `style` | string, up to 1 500 chars | no | Gemini models only. Direction: persona, scene, emotion, accent, pace, pronunciation. |
+| `voice` | string | no | Gemini: one of 30 prebuilt voices, default `Kore` (e.g. `Puck`, `Charon`, `Aoede`, `Zephyr`), ignored when `speakers` is set. Eleven: an ElevenLabs voice ID of 20 letters and digits, default `OZ0L6eISlOejga3XjDFt` (Talia); the catalog in `list_models` also lists Sarah `EXAVITQu4vr4xnSDxMaL` and Charlotte `XB0fDUnXU5powFXDhCwa`. |
+| `language_code` | string | no | Gemini models only. Locale such as `en-US` or `ru-RU`. Omit for automatic detection. |
+| `speakers` | array of exactly 2 `{ name, voice }` | no | `gemini-3.1-flash-tts-preview` only. Two dialogue speakers; `name` 1–40 chars, `voice` from the Gemini list. Their names must prefix the turns in `text`. |
 | `idempotency_key` | string, up to 64 chars | no | Retries with the same key never charge twice. |
 
 ### `get_result`

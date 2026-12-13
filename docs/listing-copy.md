@@ -114,7 +114,7 @@ Generate and edit images, video and speech from an AI agent: Nano Banana, GPT Im
 The Tokenomat media server lets an MCP client create images, video and speech, billed from the same prepaid balance
 as the Tokenomat API gateway. Image models include Google Nano Banana, OpenAI GPT Image 2.6 and Alibaba Qwen Image;
 video models include Google Veo 3.1 and Gemini Omni Flash, Alibaba Wan 3.0 and xAI Grok Imagine Video; speech uses
-Gemini 3.1 Flash TTS with one voice or a two-speaker dialogue.
+Gemini 3.8 Flash TTS, Gemini 3.1 Flash TTS for a two-speaker dialogue, or Eleven v4 Turbo with ElevenLabs voices.
 
 Images take reference images and can be edited turn by turn; video can start from a first frame, end on a last frame,
 keep a subject consistent with reference images, and on Wan 3.0 read reference clips and voice samples or rework an
@@ -133,7 +133,7 @@ key with the `gateway` scope.
 - `edit_image`: edit a completed image with a text instruction (Nano Banana); paid.
 - `generate_video`: video with Veo 3.1, Gemini Omni Flash, Wan 3.0 or Grok Imagine Video, quoted before it starts; paid.
 - `edit_video`: rework an existing clip or shoot the next scene with Wan 3.0, quoted before it starts; paid.
-- `generate_speech`: Gemini TTS speech, one voice or a two-speaker dialogue, returns a WAV URL; paid.
+- `generate_speech`: speech with Gemini 3.8 Flash TTS (WAV), Gemini 3.1 Flash TTS dialogue (WAV) or Eleven v4 Turbo (MP3), returns the audio URL; paid.
 - `get_result`: status and media URLs of an image or video job, with cost and balance; free.
 - `list_generations`: recent generations of the account; free.
 

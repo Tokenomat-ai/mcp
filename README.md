@@ -170,13 +170,21 @@ Full parameter reference: [docs/tools.md](./docs/tools.md).
 | `edit_image` | Edit a completed image with a text instruction (Nano Banana models). Paid. |
 | `generate_video` | Video with Veo 3.1, Gemini Omni Flash, Wan 3.0 or Grok Imagine Video 1.5; first frame, last frame, reference images, video and voice samples. Quote first. Paid. |
 | `edit_video` | Rework an existing clip or shoot the next scene with Wan 3.0. Quote first. Paid. |
-| `generate_speech` | Gemini 3.1 Flash TTS speech, one voice or a two-speaker dialogue; returns a WAV URL directly. Paid. |
+| `generate_speech` | Speech with a choice of `model`: Gemini 3.8 Flash TTS (default, WAV), Gemini 3.1 Flash TTS (two-speaker dialogue, WAV) or Eleven v4 Turbo (MP3, ElevenLabs voices). Returns the audio URL directly. Paid. |
 | `get_result` | Status and result of an image or video job: media URLs, charged cost, available balance. Free. |
 | `list_generations` | Recent generations of the account (website, API and MCP). Free. |
 
 Image and video jobs are asynchronous: the call returns a `job_id`, then `get_result` returns the media. Video jobs,
 video edits and image batches return a USD quote first and charge nothing until you repeat the call with
 `confirm_cost`.
+
+Speech models of `generate_speech` (prices as of 2026-12-13; `list_models` returns the live ones):
+
+| `model` | Output | Price | Voices and controls |
+|---|---|---|---|
+| `gemini-3.8-flash-tts` (default) | WAV, 24 kHz mono | $0.003 per started 200 characters; $0.006 from 2027-01-01 (Google's list price doubles) | 30 Gemini voices, 130+ languages, `style` direction, inline tags, one voice |
+| `gemini-3.1-flash-tts-preview` | WAV, 24 kHz mono | $0.007 per started 200 characters | The same voices and controls, plus exactly two dialogue `speakers`; used when `speakers` is passed without `model` |
+| `eleven_v4_turbo` | MP3 | $0.004 per started 100 characters ($0.04 per 1,000) | ElevenLabs voice IDs: the list in `list_models` or any other 20-character voice ID; up to 5,000 characters |
 
 ### Second-opinion server (`/api/mcp/second-opinion`): paid
 
