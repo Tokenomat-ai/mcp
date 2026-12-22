@@ -6,6 +6,12 @@ here. The format is based on [Keep a Changelog](https://keepachangelog.com/), an
 
 ## [Unreleased]
 
+### Changed
+
+- Second opinion: Claude Opus 5.6 (`claude-opus-5-6`) and Claude Sonnet 5.6 (`claude-sonnet-5-6`), released
+  21 December 2026, replace the 5.5 versions in the catalog; `consensus` now uses `claude-sonnet-5-6` by default, both as
+  one of the three models and for the synthesis. Prices per token are the same as for 5.5.
+
 ## [1.0.0] — 2026-12-01
 
 Initial public documentation of the three hosted Tokenomat MCP servers.

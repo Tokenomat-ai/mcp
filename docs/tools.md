@@ -99,7 +99,7 @@ reads. The result is a snapshot, not a reservation or an availability guarantee.
 | `cache_read_tokens` | integer ≥ 0 | no | Input tokens read from cache. |
 
 ```json
-{ "name": "simulate_route", "arguments": { "model": "claude-sonnet-5-5", "input_tokens": 20000, "output_tokens": 2000, "cache_read_tokens": 80000 } }
+{ "name": "simulate_route", "arguments": { "model": "claude-sonnet-5-6", "input_tokens": 20000, "output_tokens": 2000, "cache_read_tokens": 80000 } }
 ```
 
 ### `recommend_model`
@@ -338,7 +338,7 @@ or is picked automatically as a model stronger than `executor_model`.
 
 ### `ask_model`
 
-Asks one specific model from the Tokenomat catalog (for example `gpt-6.2-sol`, `claude-opus-5-5` or
+Asks one specific model from the Tokenomat catalog (for example `gpt-6.2-sol`, `claude-opus-5-6` or
 `claude-haiku-5-5`) for a second opinion.
 
 | Parameter | Type | Required | Description |
@@ -352,15 +352,15 @@ Asks one specific model from the Tokenomat catalog (for example `gpt-6.2-sol`, `
 ### `consensus`
 
 Asks 2–3 distinct models the same question in parallel and returns every answer plus a synthesis: the best-supported
-answer, agreements and disagreements. Defaults: `gpt-6.2-sol`, `claude-sonnet-5-5`, `claude-haiku-5-5`; the synthesis
-is written by `claude-sonnet-5-5`.
+answer, agreements and disagreements. Defaults: `gpt-6.2-sol`, `claude-sonnet-5-6`, `claude-haiku-5-5`; the synthesis
+is written by `claude-sonnet-5-6`.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `prompt` | string | yes | The question. |
 | `context` | string | no | Context shared with all models. |
 | `models` | array of 2–3 strings | no | Distinct model ids (default: the three above). |
-| `summarizer` | string | no | Model that writes the synthesis (default `claude-sonnet-5-5`). |
+| `summarizer` | string | no | Model that writes the synthesis (default `claude-sonnet-5-6`). |
 | `max_usd`, `max_output_tokens` | | no | See above. `max_usd` covers all models and the synthesis together. |
 
 ### `review_diff`

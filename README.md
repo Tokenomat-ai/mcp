@@ -191,7 +191,7 @@ Speech models of `generate_speech` (prices as of 2026-12-13; `list_models` retur
 | Tool | What it does |
 |---|---|
 | `advise` | A stronger model gives a concise engineering second opinion with a proceed / revise / stop verdict. |
-| `ask_model` | Ask one specific catalog model (for example `claude-opus-5-5` or `gpt-6.2-sol`) for a second opinion. |
+| `ask_model` | Ask one specific catalog model (for example `claude-opus-5-6` or `gpt-6.2-sol`) for a second opinion. |
 | `consensus` | Ask 2–3 different models the same question in parallel and get a synthesis of agreements and disagreements. |
 | `review_diff` | Code review of a unified diff by another model: findings with lines, severity and fixes, or `NO_ISSUES`. |
 
